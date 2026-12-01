@@ -528,6 +528,50 @@ based on the first-order asymptotic solution to the unilateral frictionless
 indentation problem. This model takes into account
 the effect of a compliant substrate in the small-scale indentation of thin coatings [#Argatov_2016]_.
 
+For an ideally bonded, isotropic film/substrate interface, the incremental
+indentation stiffness is
+
+    .. math:: S(a_\text{c}) = \frac{2a_\text{c}E_\text{f}^{'}}{1-\alpha_0 a_\text{c}/t_\text{f}}
+            :label: argatov_sabina_stiffness
+
+where :math:`E_\text{f}^{'}=E_\text{f}/(1-\nu_\text{f}^2)` and
+:math:`\alpha_0` is the material-dependent coefficient
+
+    .. math:: \alpha_0 = \frac{2}{\pi}\int_0^\infty \frac{2KL e^{-4u} - (L+K+4uK+4u^2K)e^{-2u}}{1-(L+K+4u^2K)e^{-2u}+KL e^{-4u}}\,du
+            :label: argatov_sabina_alpha
+
+with
+
+    .. math:: \eta = \frac{E_\text{s}}{E_\text{f}}, \qquad
+              n = \eta\frac{1+\nu_\text{f}}{1+\nu_\text{s}}, \qquad
+              K = \frac{1-n}{1+n(3-4\nu_\text{f})}, \qquad
+              L = \frac{(3-4\nu_\text{s})-n(3-4\nu_\text{f})}{(3-4\nu_\text{s})+n}
+
+NIMS fits the corresponding stiffness-derived reduced modulus,
+:math:`E_\text{sample}^{'}=S/(2a_\text{c})`, using the actual film modulus
+to calculate :math:`\alpha_0`. The model is available as
+``Argatov_Sabina_2016`` in the elastic bilayer model list. See the |matlab|
+function for the Argatov and Sabina model:
+`model_argatov_sabina.m <https://github.com/DavidMercier/NIMS/blob/master/matlab_code/elastic_models/model_argatov_sabina.m>`_.
+
+The standalone response function takes both moduli in the same units.
+The GUI fitting wrapper converts its internally stored substrate modulus
+from Pa to GPa before forming :math:`E_\text{s}/E_\text{f}`; the measured
+and fitted reduced moduli are in GPa.
+
+The formulation assumes a homogeneous elastic half-space, frictionless
+indentation, an ideally bonded interface, and a contact radius small compared
+with film thickness. The optional NIMS thickness correction is additional to
+the paper's nominal-thickness model.
+
+The fit restricts trial film moduli so that
+:math:`1-\alpha_0 a_\text{c}/t_\text{f}>0` across the selected curve.
+An initial guess outside this domain is raised with a warning. If the
+configured upper modulus bound is also outside the domain, NIMS reports an
+error: reduce the selected depth range, check the film thickness, or revise
+the modulus bounds. This positivity constraint does not establish asymptotic
+accuracy; the requirement :math:`a_\text{c}/t_\text{f}\ll1` still applies.
+
 Elastic properties of a thin film on a multilayer system
 ###############################################################
 

@@ -58,6 +58,27 @@ verifyEqual(testCase, numel(gui.results.elastic_comparison{2}.korsunsky_params),
 verifyNotEmpty(testCase, strfind(gui.axis.legend_str{3}, 'shallow asymptote'));
 end
 
+function testArgatovSabinaModelSelection(testCase)
+fig = testCase.TestData.fig;
+figure(fig);
+gui = guidata(fig);
+set(gui.handles.value_numthinfilm_GUI, 'Value', 2);
+set(gui.handles.value_param2plotinyaxis_GUI, 'Value', 4);
+set(gui.handles.cb_corr_thickness_GUI, 'Value', 0);
+set(gui.handles.value_elastic_models_GUI, 'Value', 15);
+get_and_plot;
+gui = guidata(fig);
+verifyEqual(testCase, gui.handles.list_bilayermodel{15}, ...
+    'Argatov_Sabina_2016');
+verifyEqual(testCase, gui.axis.y2plot_2, gui.results.Em_red);
+verifyTrue(testCase, isfinite(gui.results.argatov_sabina_alpha0));
+expectedAlpha = argatov_sabina_alpha0( ...
+    str2double(get(gui.handles.value_youngsub_GUI, 'String')) ./ ...
+    gui.results.Ef_sol_fit(1), gui.data.nuf, gui.data.nus);
+verifyEqual(testCase, gui.results.argatov_sabina_alpha0, expectedAlpha, 'AbsTol', 1e-8);
+verifyNotEmpty(testCase, strfind(gui.axis.title_str, 'Argatov-Sabina fit'));
+end
+
 function teardownOnce(testCase)
 if isgraphics(testCase.TestData.fig)
     delete(testCase.TestData.fig);

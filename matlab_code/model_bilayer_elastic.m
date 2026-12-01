@@ -58,6 +58,8 @@ if val2 ~= 1
             model_mencik_reciprocal_exponential(OPTIONS);
         elseif val2 == 14 % Korsunsky and Constantinescu (2009)
             model_korsunsky(OPTIONS);
+        elseif val2 == 15 % Argatov and Sabina (2016)
+            model_argatov_sabina(OPTIONS);
         end
         
         gui = guidata(gcf); guidata(gcf, gui);

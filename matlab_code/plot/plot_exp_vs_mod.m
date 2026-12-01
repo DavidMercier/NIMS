@@ -226,6 +226,16 @@ elseif gui.variables.num_thinfilm == 2
             if gui.results.exitflag <= 0
                 gui.axis.title_str = [gui.axis.title_str, ' (fit did not converge)'];
             end
+        elseif gui.variables.val2 == 15
+            set(gui.handles.value_youngfilm0_GUI, ...
+                'String', round(gui.results.Ef_sol_fit(1)));
+            gui.axis.title_str = sprintf( ...
+                'Argatov-Sabina fit: film reduced modulus = %.3g GPa, \\alpha_0 = %.3g', ...
+                gui.results.Ef_red_sol_fit(1), ...
+                gui.results.argatov_sabina_alpha0);
+            if gui.results.exitflag <= 0
+                gui.axis.title_str = [gui.axis.title_str, ' (fit did not converge)'];
+            end
         elseif gui.variables.val2 > 5 && gui.variables.val2 < 10
             set(gui.handles.value_youngfilm0_GUI, ...
                 'String', round(gui.results.Ef_sol_fit(1)));
