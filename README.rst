@@ -1,28 +1,128 @@
 NIMS
 =====
-This Matlab toolbox has been developed to plot and to analyze (nano)indentation data (with conical indenters).
-Please, have a look at the full online documentation here: http://nims.readthedocs.org/en/latest/
+NIMS is a toolbox for plotting and analyzing (nano)indentation data obtained with conical indenters.
+Its main component is a MATLAB GUI that extracts the Young's modulus and hardness of bulk materials,
+thin films and multilayer systems. The repository also contains Python notebooks that analyze the
+bundled examples, and scripts that prepare finite-element (FEM) models.
 
-To get started with the NIMS toolbox, clone the repository, then run Matlab, and cd into the folder containing this README file.
+Full online documentation: http://nims.readthedocs.org/en/latest/
 
-You can start the launcher by typing "demo" at the Matlab command prompt.
+Which part do I need?
+---------------------
 
-The `multilayer Python notebook <notebooks/multilayer_indentation.ipynb>`_
-analyzes the bundled Au/Ti/SiO2/Si example and links to the existing Abaqus
-script. It requires Jupyter, NumPy, SciPy, Matplotlib, and PyYAML. Its Abaqus
-example is not generated from the notebook inputs or run by the notebook.
-The `elastic-versus-plastic comparison notebook
-<notebooks/multilayer_elastic_vs_plastic.ipynb>`_ compares the multilayer
-elastic-modulus fit with NIMS-style hardness estimates and documents the
-distinction between those estimates and a plastic constitutive simulation.
-The `single-film comparison notebook
-<notebooks/single_film_elastic_vs_plastic.ipynb>`_ applies the bilayer
-Doerner–Nix and hardness analysis to the bundled SiO2/Si Excel example; it
-requires `xlrd` to read the legacy `.xls` workbook.
+.. list-table::
+   :header-rows: 1
+
+   * - Task
+     - Tool
+     - Where to start
+   * - Analyze your indentation data with the GUI
+     - MATLAB
+     - `MATLAB quick start`_
+   * - Reproduce or extend the bundled examples
+     - Python (Jupyter)
+     - `Python notebooks`_
+   * - Prepare FEM models for Abaqus or Ansys
+     - MATLAB and Python scripts
+     - `FEM models`_
+
+MATLAB quick start
+------------------
+
+Requirements
+~~~~~~~~~~~~
+
+- MATLAB. The GUI checks for the Optimization Toolbox and the Image Processing Toolbox and warns if either licence is missing.
+- The YAML parser used for configuration files is bundled in ``third_party_codes/``.
+
+Steps
+~~~~~
+
+1. Clone the repository, or download it and unzip it.
+2. Edit the configuration files in ``yaml_config_files/``:
+
+   - ``indenters_config.yaml``: properties of your indenters.
+   - ``data_config.yaml``: default search path for your data.
+
+3. Start MATLAB, ``cd`` into the repository folder, and run ``demo``.
+4. When asked, answer ``yes`` to add the repository and its subfolders to the MATLAB search path.
+5. Import your data (``.txt`` or ``.xls``) and follow the GUI workflow.
+
+Only the loading part of each indentation test is imported. A file must have either 3 columns
+(displacement, load, stiffness) or 6 columns (each value followed by its standard deviation).
+The example files in ``data_indentation/`` show the accepted format. The complete step-by-step
+workflow is described in ``Getting_started.txt``.
+
+Python notebooks
+----------------
+
+The notebooks in ``notebooks/`` analyze the bundled examples in ``data_indentation/``. They run
+independently of MATLAB.
+
+Setup
+~~~~~
+
+Install Python 3 with the packages used by the notebooks::
+
+    pip install numpy scipy matplotlib pyyaml xlrd jupyter
+
+From the repository root, start Jupyter and open a notebook from ``notebooks/``::
+
+    jupyter lab
+
+Each notebook finds the repository root automatically, so Jupyter can also be started from a subfolder.
+
+Notebooks
+~~~~~~~~~
+
+.. list-table::
+   :header-rows: 1
+
+   * - Notebook
+     - Example data
+     - What it does
+     - Extra requirement
+   * - `multilayer_indentation.ipynb <notebooks/multilayer_indentation.ipynb>`_
+     - Au/Ti/SiO2/Si (three films)
+     - Mercier multilayer fit and hardness, checked against the saved NIMS output
+     - None
+   * - `multilayer_elastic_vs_plastic.ipynb <notebooks/multilayer_elastic_vs_plastic.ipynb>`_
+     - Au/Ti/SiO2/Si (three films)
+     - Compares the elastic multilayer fit with NIMS-style hardness estimates, and explains how these differ from a plastic constitutive simulation
+     - None
+   * - `single_film_elastic_vs_plastic.ipynb <notebooks/single_film_elastic_vs_plastic.ipynb>`_
+     - SiO2/Si (one film), legacy ``.xls`` workbook
+     - Bilayer Doerner–Nix fit and hardness, compared with the other bilayer models implemented in NIMS
+     - ``xlrd``
+
+FEM models
+----------
+
+See `the FEM documentation <docs/python_abaqus.rst>`_ for workflows, geometry and limitations.
+None of the workflows submits or solves an analysis automatically.
+
+- **Abaqus, from MATLAB:** run ``python4abaqus.m`` in ``matlab_code/fem/`` (or press the ``FEM`` button in the GUI) to generate a Python script for Abaqus/CAE. The legacy three-film script is ``data_indentation/MTS_3films_Au-Ti-SiO2-Si_CSM-1nm.py``.
+- **Abaqus, Abapy input deck:** ``matlab_code/fem/abapy_export.py`` writes an Abaqus ``.inp`` file using Abapy, a Python library for generating Abaqus input. Abapy is not a solver. Run the script with the Python interpreter where Abapy is installed. The multilayer notebook can also write an Abapy script; this is off by default and does not need Abapy.
+- **Ansys:** ``matlab_code/fem/discovery_indentation_geometry.py`` builds the geometry in Ansys Discovery/SpaceClaim, and ``mechanical_indentation_setup.py`` configures it in Ansys Mechanical (via ``workbench_indentation.wbjn``). These scripts use the Ansys scripting environment, not a standard Python interpreter.
+
+Tests
+-----
+
+Run the Python tests from the repository root::
+
+    python -m unittest discover -s tests -p "test_*.py"
+
+The MATLAB test scripts are in ``tests/`` (``test_*.m``) and are run from MATLAB.
+
+Documentation
+-------------
+
+To build the documentation locally, install ``docs/requirements.txt`` and run ``make html`` in ``docs/``
+(or ``make.bat html`` on Windows).
 
 Features
 --------
-This Matlab toolbox has been developed to :
+The MATLAB GUI can:
 
 - Plot and Analyze nanoindentation dataset with standard deviation ;
 
