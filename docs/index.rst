@@ -65,11 +65,11 @@ prerequisites and limitations.
    
 `Download the documentation as a PDF file <https://media.readthedocs.org/pdf/nims/latest/nims.pdf>`_.
    
-.. figure:: ./_pictures/GUI_Main_Window_Esample_curve.png
+.. figure:: ./_pictures/GUI_Main_Window.png
    :scale: 50 %
    :align: center
    
-   *Screenshot of the main window of the NIMS toolbox.*
+   *Screenshot of the NIMS main window running in MATLAB Online.*
 
 Contents
 ==========

@@ -42,7 +42,7 @@ GUI stands for Graphical User Interface.
    :scale: 40 %
    :align: center
    
-   *Screenshot of the main window of the NIMS toolbox.*
+   *Screenshot of the NIMS main window running in MATLAB Online.*
 
 * Import your (nano)indentation results by clicking the 'Select file' button.
   `Click here to have more details about valid format of data.
