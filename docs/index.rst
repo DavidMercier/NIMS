@@ -65,11 +65,12 @@ prerequisites and limitations.
    
 `Download the documentation as a PDF file <https://media.readthedocs.org/pdf/nims/latest/nims.pdf>`_.
    
-.. figure:: ./_pictures/GUI_Main_Window.png
-   :scale: 50 %
+.. figure:: ./_pictures/NIMS_Main_Window_Results.png
+   :width: 100%
    :align: center
+   :alt: NIMS main window showing an example reduced Young's modulus plot and multilayer model fit.
    
-   *Screenshot of the NIMS main window running in MATLAB Online.*
+   *NIMS main window with an example loaded dataset and model results.*
 
 Contents
 ==========

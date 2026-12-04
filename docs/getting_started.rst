@@ -38,11 +38,12 @@ GUI stands for Graphical User Interface.
 
 * The following window opens:
 
-.. figure:: ./_pictures/GUI_Main_Window.png
-   :scale: 40 %
+.. figure:: ./_pictures/NIMS_Main_Window_Empty.png
+   :width: 100%
    :align: center
+   :alt: NIMS main window before indentation data are loaded, with configuration controls on the left and an empty plot.
    
-   *Screenshot of the NIMS main window running in MATLAB Online.*
+   *NIMS main window before importing indentation data.*
 
 * Import your (nano)indentation results by clicking the 'Select file' button.
   `Click here to have more details about valid format of data.
@@ -62,11 +63,14 @@ GUI stands for Graphical User Interface.
    
    *File selector.*
 
-.. figure:: ./_pictures/GUI_Main_Window_Lh_curve.png
-   :scale: 40 %
+.. figure:: ./_pictures/NIMS_Load_Displacement_Fit.png
+   :name: load_displacement_fit
+   :width: 100%
    :align: center
+   :alt: Imported load-displacement measurements with a fitted model and loading work shown above the plot.
    
-   *Plot of the load-displacement curve after loading of data.*
+   *Example load-displacement data and model fit. The title reports the
+   loading work and fit parameters for this dataset.*
 
 * Choose and set (if needed) the indenter used to obtain (nano)indentation data.
 * Select the lowest and the highest depth values (optional).
@@ -93,17 +97,23 @@ GUI stands for Graphical User Interface.
 * Press the button 'FEM' and generate a `Python script <https://github.com/DavidMercier/nanoind-data-analysis/blob/master/data_indentation/MTS_3films_Au-Ti-SiO2-Si_CSM-1nm.py>`_
   to model nanoindentation of multilayer sample based on parameters used in the GUI for ABAQUS.
 
-.. figure:: ./_pictures/GUI_Main_Window_Esample_curve.png
-   :scale: 40 %
+.. figure:: ./_pictures/NIMS_Main_Window_Results.png
+   :width: 100%
    :align: center
+   :alt: Reduced Young's modulus of the sample versus indentation depth, with measurement error bars and a multilayer model curve.
    
-   *Plot of the evolution of the Young's modulus of the sample with the elastic multilayer model as a function of the indentation depth.*
+   *Example sample-modulus view with a multilayer model overlay. The displayed
+   film-modulus value and fit statistic belong to this example only; check fit
+   quality and physical plausibility for your own data.*
    
-.. figure:: ./_pictures/GUI_Main_Window_Efilm_curve.png
-   :scale: 40 %
+.. figure:: ./_pictures/NIMS_Film_Modulus_Fit.png
+   :width: 100%
    :align: center
+   :alt: Reduced Young's modulus of the film versus indentation depth, with measurement error bars and a model curve.
    
-   *Plot of the evolution of the Young's modulus of the film with the elastic multilayer model as a function of the indentation depth.*
+   *Example film-modulus view. This particular screenshot reports R-squared
+   = -2.3938, indicating a poor fit; it is not evidence that the model is
+   suitable. Review residuals and revise inputs or model choice as needed.*
    
 Links
 #######
