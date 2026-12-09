@@ -7,6 +7,15 @@ bundled examples, and scripts that prepare finite-element (FEM) models.
 
 Full online documentation: http://nims.readthedocs.org/en/latest/
 
+Related indentation toolboxes
+-----------------------------
+
+For complementary nanoindentation workflows, see `PopIn
+<https://github.com/DavidMercier/PopIn>`_ for pop-in detection and
+load-displacement analysis, and `TriDiMap
+<https://github.com/DavidMercier/TriDiMap>`_ for spatial mechanical-property
+maps and analysis of heterogeneous materials.
+
 Which part do I need?
 ---------------------
 
