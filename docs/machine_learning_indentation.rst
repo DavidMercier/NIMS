@@ -81,6 +81,16 @@ well constrained by a loading curve than others. This is a simulation-based
 validation rather than an experimental thin-film demonstration; substrate
 effects should not be assumed to have been addressed by this method.
 
+Metrological synthetic data for error detection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Maculotti et al. (2025) <https://doi.org/10.3390/mi16121394>`_ proposed a
+physics-informed generator of synthetic nanoindentation curves that models
+uncertainty and simulates measurement errors. Although it is not an ML
+generator, the synthetic curves can support training and validation of error
+detection methods. See :ref:`synthetic-data-error-identification` for the
+equations and details.
+
 Considerations for applying these methods
 -----------------------------------------
 

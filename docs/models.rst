@@ -832,6 +832,57 @@ See the |matlab| function for calculating elastic modulus using Guillonneau's me
 See the |matlab| function for calculating hardness using Guillonneau's methodology:
 `model_hardness_Guillonneau.m <https://github.com/DavidMercier/NIMS/blob/master/matlab_code/plastic_models/model_hardness_Guillonneau.m>`_.
 
+.. _synthetic-data-error-identification:
+
+Synthetic data for metrological error identification
+####################################################
+
+`Maculotti et al. (2025), "Digital Metrology for Nanoindentation: Synthetic
+Data Generator for Error Identification" <https://doi.org/10.3390/mi16121394>`_
+developed a physics-informed generator of quasi-static nanoindentation curves,
+fitted to experimental data with orthogonal distance regression. It models
+covariance and uncertainty in the generated curves and can introduce thermal
+drift, pop-in and pop-out events to support measurement-error detection.
+
+For the loading and unloading branches, the force is represented by a shifted
+power law:
+
+.. math::
+
+   F_s(h) = \beta_{0,s}(h-\beta_{1,s})^{\beta_{2,s}},
+   \qquad 1 < \beta_{2,s} < 2,\quad s \in \{\mathrm{load},\mathrm{unload}\}.
+
+The fitted branch parameters are sampled jointly to preserve their covariance,
+:math:`\boldsymbol{\beta}_s \sim
+\mathcal{N}(\bar{\boldsymbol{\beta}}_s,\Sigma_{\boldsymbol{\beta},s})`.
+The generated-force uncertainty is evaluated by propagating the covariance of
+the input quantities:
+
+.. math::
+
+   u_F^2 = \nabla_{\mathbf{x}}F^{\mathsf T}
+           \Sigma_{\mathbf{x}}
+           \nabla_{\mathbf{x}}F,
+
+where :math:`\mathbf{x}` collects curve inputs, fitted parameters and
+measurement-error contributions.
+
+The paper's error examples can be summarized as depth offsets from a nominal
+curve:
+
+.. math::
+
+   h_{\mathrm{drift}}(t) &= h_{\mathrm{nom}}(t) + q_T(t-t_0), \\
+   h_{\mathrm{pop\text{-}in}}(t) &= h_{\mathrm{nom}}(t)
+       + \Delta h_{\mathrm{in}}\,\mathbf{1}_{t>t^*}, \\
+   h_{\mathrm{pop\text{-}out}}(t) &= h_{\mathrm{nom}}(t)
+       - \Delta h_{\mathrm{out}}\,\mathbf{1}_{t>t^*}.
+
+Here :math:`q_T` is the thermal-drift rate, and :math:`\mathbf{1}_{t>t^*}`
+denotes a step applied after the event time. These equations describe the
+paper's quasi-static force-controlled generator; they are not implemented in
+NIMS, whose documented workflow analyzes CSM data.
+
 Indentation Size Effect
 #########################
 
