@@ -68,6 +68,9 @@ Python notebooks
 The notebooks in ``notebooks/`` analyze the bundled examples in ``data_indentation/``. They run
 independently of MATLAB.
 
+For AFM-based area-function calibration, see the
+`tip-shape calibration guide <docs/models.rst#afm-tip-shape-calibration>`_.
+
 Setup
 ~~~~~
 

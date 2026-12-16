@@ -440,6 +440,34 @@ This geometry is described by the addition of a constant to the first two terms 
 See the |matlab| function for calculating the contact depth, area function, and contact radius:
 `model_function_area.m <https://github.com/DavidMercier/NIMS/blob/master/matlab_code/model_function_area.m>`_.
 
+.. _afm-tip-shape-calibration:
+
+AFM tip-shape calibration utility
+---------------------------------
+
+The companion Python utility ``python/tip_shape.py`` estimates an area-vs-depth
+profile from a calibrated, leveled Gwyddion ASCII height map. It fits the
+profile to the same C0-C8 basis used by :eq:`functionArea`. This is a
+calculation/calibration aid; it does not generate an FEM indenter geometry.
+
+Run it from the NIMS repository root, supplying the scan dimensions separately
+and stating the height unit explicitly::
+
+    python python/tip_shape.py scan.txt --scan-size-x-um 6 --scan-size-y-um 6 --z-unit m --bin-size-nm 10 --fit-max-depth-nm 2200
+
+The CSV output contains depth (nm), measured area (um2), and equivalent
+circular radius (um). The command also prints C0-C8 coefficients and fit
+diagnostics. The default three-term fit reduces instability from the strongly
+correlated higher-order terms; use more terms only when justified by the
+calibration data. The profile stops before a thresholded cross-section touches
+the image border, so the fitted range may be shallower than the requested
+maximum. Check the reported fit range and residuals; do not extrapolate the
+coefficients beyond that range.
+
+Copy the nine area coefficients into the matching entry in
+``yaml_config_files/indenters_config.yaml``. Keep the indenter's tip-defect and
+semi-angle values from independent measurements; the fit does not derive them.
+
 Recently, in the paper of Yetna N'jock M. et al. [#YetnaNjock_2015]_, a criterion was proposed
 to forecast the behaviour during indentation experiments, following Giannakopoulos and Suresh
 methodology [#Giannakopoulos_1999]_. After analyzing either Vickers or Berkovich indentation
