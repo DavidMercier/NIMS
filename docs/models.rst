@@ -468,6 +468,15 @@ Copy the nine area coefficients into the matching entry in
 ``yaml_config_files/indenters_config.yaml``. Keep the indenter's tip-defect and
 semi-angle values from independent measurements; the fit does not derive them.
 
+The MATLAB GUI provides an **Import AFM ASCII...** button in the indenter panel.
+It accepts a Gwyddion ASCII ``.txt`` export (not a native ``.gwy`` file), asks
+for scan dimensions and fit settings, and updates C0-C8 for the selected
+indenter in the current session. It does not write the YAML file; use the
+``YAML File > Edit YAML config. file`` menu to persist reviewed coefficients.
+The button runs ``python/tip_shape.py`` with ``python`` from ``PATH`` by default.
+Set ``NIMS_PYTHON_EXECUTABLE`` if another interpreter is needed; that
+environment must have NumPy and SciPy installed.
+
 Recently, in the paper of Yetna N'jock M. et al. [#YetnaNjock_2015]_, a criterion was proposed
 to forecast the behaviour during indentation experiments, following Giannakopoulos and Suresh
 methodology [#Giannakopoulos_1999]_. After analyzing either Vickers or Berkovich indentation

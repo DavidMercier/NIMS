@@ -2,6 +2,8 @@ import sys
 from pathlib import Path
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 
 import numpy as np
 
@@ -12,6 +14,7 @@ from python.tip_shape import (
     evaluate_nims_area_function,
     fit_nims_area_function,
     load_height_map,
+    main,
 )
 
 
@@ -48,6 +51,33 @@ class TipShapeTests(unittest.TestCase):
             evaluate_nims_area_function([10], [1, 2, 3])
         with self.assertRaisesRegex(ValueError, "fewer"):
             fit_nims_area_function([0, 1], [0, 1e-6], terms=3)
+
+    def test_cli_writes_nims_coefficients_for_the_matlab_gui(self):
+        axis = np.arange(-10, 11, dtype=float)
+        xx, yy = np.meshgrid(axis, axis)
+        height_nm = -(xx**2 + yy**2)
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "tip.txt"
+            profile = Path(directory) / "profile.csv"
+            coefficient_file = Path(directory) / "coefficients.csv"
+            np.savetxt(source, height_nm)
+            with redirect_stdout(StringIO()):
+                status = main([
+                    str(source),
+                    "--scan-size-x-um", "2",
+                    "--scan-size-y-um", "2",
+                    "--z-unit", "nm",
+                    "--bin-size-nm", "10",
+                    "--fit-max-depth-nm", "80",
+                    "--terms", "3",
+                    "--output", str(profile),
+                    "--coefficients-output", str(coefficient_file),
+                ])
+            coefficients = np.loadtxt(coefficient_file, delimiter=",")
+            self.assertEqual(status, 0)
+            self.assertTrue(profile.is_file())
+            self.assertEqual(coefficients.shape, (9,))
+            self.assertTrue(np.all(np.isfinite(coefficients)))
 
 
 if __name__ == "__main__":

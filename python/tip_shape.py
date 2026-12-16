@@ -215,6 +215,7 @@ def main(argv=None):
     parser.add_argument("--fit-max-depth-nm", type=float)
     parser.add_argument("--terms", type=int, choices=range(1, 10), default=3)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--coefficients-output", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -235,10 +236,19 @@ def main(argv=None):
             args.input.stem + "-area-function.csv"
         )
         save_area_profile(output, depth_nm, area_um2)
+        if args.coefficients_output is not None:
+            np.savetxt(
+                args.coefficients_output,
+                fit["coefficients"][np.newaxis, :],
+                delimiter=",",
+                fmt="%.17g",
+            )
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
     print("Saved area profile:", output)
+    if args.coefficients_output is not None:
+        print("Saved NIMS coefficient vector:", args.coefficients_output)
     print(
         "Area profile ends at {:.6g} nm to avoid scan-edge clipping.".format(
             depth_nm[-1]
