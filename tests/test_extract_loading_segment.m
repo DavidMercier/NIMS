@@ -9,6 +9,7 @@ data.loss_stiffness_init = (61:66)';
 [result, discarded, unloading] = extract_loading_segment(data);
 verifyEqual(testCase, discarded, 3);
 verifyEqual(testCase, unloading.h, data.h_init(3:6));
+verifyEqual(testCase, unloading.delta_h, data.delta_h_init(3:6));
 verifyEqual(testCase, unloading.P, data.P_init(3:6));
 verifyEqual(testCase, unloading.delta_P, data.delta_P_init(3:6));
 names = fieldnames(data);
@@ -77,6 +78,23 @@ verifyEqual(testCase, unloading.P, [5; 3; 1]);
 verifyEqual(testCase, unloading.delta_P, [0.3; 0.4; 0.5]);
 raw{6,1} = 'Load Segment Type';
 verifyEmpty(testCase, mts_unloading_segment(raw).P);
+end
+
+function testMarkedUnloadingDisplacementSD(testCase)
+raw = {NaN, 'Displacement Into Surface', 'Load On Sample', ...
+    'STANDARD DEVIATION (Displacement Into Surface)'; ...
+    NaN, 'nm', 'mN', 'nm'; ...
+    'Load Segment Type', 10, 1, 0.1; ...
+    'Hold Segment Type', 30, 5, 0.2; ...
+    'Unload From Peak Segment Type', 25, 3, 0.3; ...
+    NaN, 20, 1, 0.4; ...
+    'END', NaN, NaN, NaN};
+unloading = mts_unloading_segment(raw);
+verifyEqual(testCase, unloading.delta_h, [0.2; 0.3; 0.4]);
+verifyEqual(testCase, unloading.delta_P, zeros(3, 1));
+raw{5,4} = NaN;
+verifyError(testCase, @() mts_unloading_segment(raw), ...
+    'NIMS:LoadingSegment:InvalidSpreadsheet');
 end
 
 function data = fixture(load_values)

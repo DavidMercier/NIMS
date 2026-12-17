@@ -5,6 +5,7 @@ set(gui.handles.value_param2plotinxaxis_GUI, 'Value', 1, 'Enable', 'off');
 set(gui.handles.cb_lines_plot_GUI, 'Enable', 'off');
 set(gui.handles.value_model_GUI, 'Enable', 'off');
 set(gui.handles.value_elastic_models_GUI, 'Enable', 'off');
+set([gui.handles.cb_SD_plot_GUI, gui.handles.cb_SD_x_plot_GUI], 'Enable', 'on');
 set(gui.handles.pb_residual_plot_GUI, 'Visible', 'off');
 ax = gui.handles.AxisPlot_GUI;
 cla(ax, 'reset');
@@ -24,7 +25,21 @@ elseif ~isfield(gui.data, 'unloading') || isempty(gui.data.unloading.P)
     return;
 end
 data = gui.data.unloading;
-if get(gui.handles.cb_SD_plot_GUI, 'Value') == 1
+show_x_sd = get(gui.handles.cb_SD_x_plot_GUI, 'Value') == 1;
+show_y_sd = get(gui.handles.cb_SD_plot_GUI, 'Value') == 1;
+if show_x_sd
+    if ~isfield(data, 'delta_h')
+        error('NIMS:UnloadingSegment:MissingDisplacementSD', ...
+            'Unloading displacement standard deviations are missing; reimport the data.');
+    end
+    if show_y_sd
+        y_error = data.delta_P;
+    else
+        y_error = [];
+    end
+    gui.handles.plot_data = errorbar(ax, data.h, data.P, y_error, ...
+        y_error, data.delta_h, data.delta_h, 'rx-');
+elseif show_y_sd
     gui.handles.plot_data = errorbar(ax, data.h, data.P, data.delta_P, 'rx-');
 else
     gui.handles.plot_data = plot(ax, data.h, data.P, 'rx-');

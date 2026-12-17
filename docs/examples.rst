@@ -66,6 +66,17 @@ Agilent - MTS example files
 * 6 columns (Disp. / SD (Disp.) / Load / SD (Load.) / Stiff. / SD (Stiff.)) (SD for Standard Deviation)
 * These types of averaged sheets can be generated directly in your .xls file using the 'Analyst' Excel macro provided by MTS.
 
+The **SD X** and **SD Y** checkboxes independently show horizontal and
+vertical bars of plus or minus one standard deviation. **SD X** applies
+to displacement plots.
+Horizontal error bars require MATLAB R2016b or later.
+The displacement SD is taken from the input; corrections such as frame
+compliance do not propagate additional uncertainty into it. Horizontal
+bars are not calculated for derived horizontal axes such as contact radius
+or displacement divided by film thickness, so **SD X** is disabled for
+those axes. On logarithmic axes, the
+nonpositive portion of a bar cannot be displayed.
+
 
 * `MTS_0film_Si_CSM-2nm_noSD.txt <https://github.com/DavidMercier/NIMS/blob/master/data_indentation/MTS_0film_Si_CSM-2nm_noSD.txt>`_
     - Data for a bulk Silicon sample.

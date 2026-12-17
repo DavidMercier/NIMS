@@ -28,9 +28,10 @@ if peak == 1
         'The maximum load is the first sample; no loading segment was found.');
 end
 discarded = numel(load_values) - peak;
-unloading = struct('h', [], 'P', [], 'delta_P', []);
+unloading = struct('h', [], 'delta_h', [], 'P', [], 'delta_P', []);
 if any(load_values(peak+1:end) < load_values(peak))
     unloading.h = data.h_init(peak:end);
+    unloading.delta_h = data.delta_h_init(peak:end);
     unloading.P = data.P_init(peak:end);
     unloading.delta_P = data.delta_P_init(peak:end);
 end

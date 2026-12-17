@@ -9,7 +9,7 @@ gui.handles.h_waitbar_load = waitbar(0, 'Import data in progress...');
 
 gui.flag.flag = 0;
 loading_segment_marked = false;
-unloading = struct('h', [], 'P', [], 'delta_P', []);
+unloading = struct('h', [], 'delta_h', [], 'P', [], 'delta_P', []);
 
 %% Get type on indenter used
 gui.data.indenter_type_val = get(gui.handles.pm_set_indenter, 'Value');
@@ -93,7 +93,8 @@ if gui.flag.flag_data
                 gui.data.S_init       = data(:,3);
                 gui.data.delta_S_init = zeros(size(data,1),1);
                 gui.flag.flag_no_csm  = 1;
-                set(gui.handles.cb_SD_plot_GUI, 'Value', 0, 'Visible', 'off');
+                set([gui.handles.cb_SD_plot_GUI, gui.handles.cb_SD_x_plot_GUI], ...
+                    'Value', 0, 'Visible', 'off');
                 
             else
                 gui.data.h_init       = data(:,1);
@@ -103,7 +104,8 @@ if gui.flag.flag_data
                 gui.data.S_init       = data(:,5);
                 gui.data.delta_S_init = data(:,6);
                 gui.flag.flag_no_csm  = 0;
-                set(gui.handles.cb_SD_plot_GUI, 'Value', 1, 'Visible', 'on');
+                set([gui.handles.cb_SD_plot_GUI, gui.handles.cb_SD_x_plot_GUI], ...
+                    'Value', 1, 'Visible', 'on');
                 
             end
             
@@ -116,7 +118,8 @@ if gui.flag.flag_data
             gui.data.S_init       = 1./data(:,12); %Dynamic Comp. (nm/µN)
             gui.data.delta_S_init = zeros(size(data,1),1);
             gui.flag.flag_no_csm  = 0;
-            set(gui.handles.cb_SD_plot_GUI, 'Value', 0, 'Visible', 'off');
+            set([gui.handles.cb_SD_plot_GUI, gui.handles.cb_SD_x_plot_GUI], ...
+                'Value', 0, 'Visible', 'off');
             try
                 [storageStiffness, lossStiffness] = ...
                     hysitron_viscoelastic_stiffness(data2import, data);
@@ -213,7 +216,8 @@ if gui.flag.flag_data
                 gui.data.S_init       = data(:,3);
                 gui.data.delta_S_init = zeros(size(data,1),1);
                 gui.flag.flag_no_csm  = 1;
-                set(gui.handles.cb_SD_plot_GUI, 'Value', 0, 'Visible', 'off');
+                set([gui.handles.cb_SD_plot_GUI, gui.handles.cb_SD_x_plot_GUI], ...
+                    'Value', 0, 'Visible', 'off');
             else
                 gui.data.h_init       = data(:,1);
                 gui.data.delta_h_init = data(:,2);
@@ -222,7 +226,8 @@ if gui.flag.flag_data
                 gui.data.S_init       = data(:,5);
                 gui.data.delta_S_init = data(:,6);
                 gui.flag.flag_no_csm  = 0;
-                set(gui.handles.cb_SD_plot_GUI, 'Value', 1, 'Visible', 'on');
+                set([gui.handles.cb_SD_plot_GUI, gui.handles.cb_SD_x_plot_GUI], ...
+                    'Value', 1, 'Visible', 'on');
             end
         else
             helpdlg('Format of data in . xls file is not correct ! --> Please, see given examples...','!!!');

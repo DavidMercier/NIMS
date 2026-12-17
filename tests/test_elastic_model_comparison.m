@@ -150,6 +150,7 @@ get_and_plot;
 gui = guidata(fig);
 verifyEqual(testCase, gui.axis.title_str, 'Select a film and a hardness model');
 verifyEqual(testCase, get(gui.handles.cb_SD_plot_GUI, 'Enable'), 'off');
+verifyEqual(testCase, get(gui.handles.cb_SD_x_plot_GUI, 'Enable'), 'off');
 verifyEqual(testCase, get(gui.handles.cb_lines_plot_GUI, 'Enable'), 'off');
 verifyEqual(testCase, get(gui.handles.pb_residual_plot_GUI, 'Visible'), 'off');
 
@@ -187,6 +188,7 @@ verifyWarning(testCase, @get_and_plot, 'NIMS:HardnessPlot:IncompatibleAxis');
 gui = guidata(fig);
 verifyEqual(testCase, get(gui.handles.value_param2plotinxaxis_GUI, 'Value'), 1);
 verifyEqual(testCase, get(gui.handles.cb_SD_plot_GUI, 'Enable'), 'on');
+verifyEqual(testCase, get(gui.handles.cb_SD_x_plot_GUI, 'Enable'), 'on');
 verifyEqual(testCase, get(gui.handles.cb_lines_plot_GUI, 'Enable'), 'on');
 end
 

@@ -16,6 +16,11 @@ else
     set(gui.handles.cb_lines_plot_GUI, 'Enable', 'on');
     set(gui.handles.cb_SD_plot_GUI, 'Enable', 'on');
 end
+if get(gui.handles.value_param2plotinxaxis_GUI, 'Value') == 1
+    set(gui.handles.cb_SD_x_plot_GUI, 'Enable', 'on');
+else
+    set(gui.handles.cb_SD_x_plot_GUI, 'Enable', 'off');
+end
 
 % Young's modulus and Hardness models
 if get(gui.handles.value_param2plotinyaxis_GUI , 'Value') < 4

@@ -90,34 +90,35 @@ if get(gui.handles.cb_lines_plot_GUI, 'value') == 1
 end
 
 %% Definiton of the plot
-if get(gui.handles.cb_SD_plot_GUI, 'Value') == 1
-    if gui.variables.val2 == 1
-        gui.handles.plot_data = errorbar(gui.axis.x2plot,gui.axis.y2plot, gui.axis.delta_y2plot, 'rx');
-        hold on;
-        gui.axis.legend_str = 'Initial data';
-    else
-        gui.handles.plot_data = errorbar(...
-            gui.axis.x2plot,gui.axis.y2plot, gui.axis.delta_y2plot, 'rx');
-        hold on;
-        gui.handles.plot_model = plot(gui.axis.x2plot, gui.axis.y2plot_2, 'b-');
-        hold on;
-        gui.axis.legend_str = {'Initial data', gui.axis.legend2};
+show_x_sd = gui.variables.x_axis == 1 && ...
+    get(gui.handles.cb_SD_x_plot_GUI, 'Value') == 1;
+show_y_sd = get(gui.handles.cb_SD_plot_GUI, 'Value') == 1;
+if show_x_sd
+    x_error = gui.data.delta_h;
+    if gui.variables.log_plot_value == 0
+        gui.axis.xmin = min(gui.axis.xmin, min(gui.axis.x2plot - x_error));
     end
-    
+    gui.axis.xmax = max(gui.axis.xmax, max(gui.axis.x2plot + x_error));
+    if show_y_sd
+        y_error = gui.axis.delta_y2plot;
+    else
+        y_error = [];
+    end
+    gui.handles.plot_data = errorbar(gui.axis.x2plot, gui.axis.y2plot, ...
+        y_error, y_error, x_error, x_error, 'rx');
+elseif show_y_sd
+    gui.handles.plot_data = errorbar(gui.axis.x2plot, gui.axis.y2plot, ...
+        gui.axis.delta_y2plot, 'rx');
 else
-    if gui.variables.val2 == 1
-        gui.handles.plot_data = plot(gui.axis.x2plot,gui.axis.y2plot, 'rx');
-        hold on;
-        gui.axis.legend_str = 'Initial data';
-    else
-        gui.handles.plot_data = plot(gui.axis.x2plot,gui.axis.y2plot, 'rx');
-        hold on;
-        gui.handles.plot_model = plot(gui.axis.x2plot, gui.axis.y2plot_2, 'b-');
-        hold on;
-        gui.axis.legend_str = {'Initial data', gui.axis.legend2};
-    end
+    gui.handles.plot_data = plot(gui.axis.x2plot, gui.axis.y2plot, 'rx');
 end
 hold on;
+if gui.variables.val2 == 1
+    gui.axis.legend_str = 'Initial data';
+else
+    gui.handles.plot_model = plot(gui.axis.x2plot, gui.axis.y2plot_2, 'b-');
+    gui.axis.legend_str = {'Initial data', gui.axis.legend2};
+end
 
 comparison = isfield(gui.results, 'elastic_comparison');
 if comparison
